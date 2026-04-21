@@ -1,5 +1,8 @@
 # RKTex Frontend (Angular)
 
+<img width="1835" height="875" alt="image" src="https://github.com/user-attachments/assets/b97928cb-e6e9-4f04-bdb0-900b1e1b8a0a" />
+
+
 ## 🔥 Features
 - Login & Signup
 - Product Listing
