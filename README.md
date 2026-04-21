@@ -3,11 +3,12 @@
 ## 🖼 Screenshot
 ![App Screenshot](RKTEX.PNG)
 
-
-## 🔥 Features
-- Login & Signup
-- Product Listing
-- Cart & Checkout
+## 🔐 Features Breakdown
+- Authentication (Signup, OTP, Login, Reset Password)
+- Product Browsing & Details
+- Cart, Wishlist & Checkout
+- Order Management
+- Admin Dashboard & Promo Codes
 
 ## 🛠 Tech Stack
 - Angular 17
