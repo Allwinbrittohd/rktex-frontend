@@ -1,0 +1,177 @@
+<style>
+.orders-container {
+  padding: 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f9f9f9, #f1f1f1);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+.orders-container h2 {
+  margin-bottom: 25px;
+  color: #222;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.orders-table th {
+  background: #007bff;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.orders-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.orders-table tbody tr:hover {
+  background-color: #f7f9fc;
+}
+
+.orders-table td {
+  border-bottom: 1px solid #e5e5e5;
+  color: #444;
+}
+
+.orders-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Delivery Address column → multi-line wrap */
+.orders-table td:nth-child(5) {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 250px;
+}
+
+/* Items column styling */
+.orders-table td.items-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.orders-table td.items-col li {
+  font-size: 14px;
+  padding: 4px 0;
+  color: #333;
+  line-height: 1.4;
+}
+
+.orders-table td.items-col li strong {
+  color: #007bff;
+  font-weight: 600;
+}
+
+.status-pending { color: #f39c12; font-weight: bold; }
+.status-completed { color: #28a745; font-weight: bold; }
+.status-cancelled { color: #dc3545; font-weight: bold; }
+
+button {
+  padding: 8px 14px;
+  margin: 3px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+button.update-btn {
+  background-color: #007bff;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(0,123,255,0.3);
+}
+button.update-btn:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+button.delete-btn {
+  background-color: #dc3545;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(220,53,69,0.3);
+}
+button.delete-btn:hover {
+  background-color: #a71d2a;
+  transform: translateY(-2px);
+}
+</style>
+
+<div class="orders-container">
+  <h2>Orders Management</h2>
+  <table class="orders-table">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>User ID</th>
+        <th>Total Amount</th>
+        <th>Payment Method</th>
+        <th>Delivery Address</th>
+        <th>Delivery Mobile</th>
+        <th>Date</th>
+        <th>Colors</th>
+        <th>Sizes</th>
+        <th>Items</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td>{{ order.orderId || '-' }}</td>
+        <td>{{ order.userId || '-' }}</td>
+        <td>₹{{ order.totalAmount || '-' }}</td>
+        <td>{{ order.paymentMethod || '-' }}</td>
+        <td>{{ order.deliveryAddress || '-' }}</td>
+        <td>{{ order.mobileNumber || '-' }}</td>
+        <td>{{ order.formattedOrderDate || '-' }}</td>
+        <td>{{ order.colorJson || '-' }}</td>
+        <td>{{ order.sizeJson || '-' }}</td>
+
+        <!-- Items column professional display -->
+        <td class="items-col">
+          <ul *ngIf="order?.items?.length; else noItems">
+            <li *ngFor="let item of order?.items">
+              {{ item?.size || '-' }} / {{ item?.color || '-' }}
+              <strong>(Quantity = {{ item?.quantity }})</strong>
+            </li>
+          </ul>
+          <ng-template #noItems><em>No items</em></ng-template>
+        </td>
+
+        <td>
+          <button class="delete-btn" (click)="deleteOrder(order.orderId)">Delete</button>
+          <button class="update-btn" (click)="updatePayment(order.orderId)">Update</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

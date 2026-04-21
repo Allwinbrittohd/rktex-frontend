@@ -1,0 +1,21 @@
+.cart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+.cart-info {
+  flex-grow: 1;
+}
+
+.cart-summary {
+  margin-top: 20px;
+}

@@ -1,0 +1,178 @@
+<div class="orders-container">
+  <h2>My Orders</h2>
+
+  <!-- No Orders Message -->
+  <div *ngIf="orders.length === 0" class="no-orders">
+    <p>No orders found.</p>
+  </div>
+
+  <!-- Orders List -->
+  <div *ngFor="let order of orders" class="order-card">
+    <div class="order-header">
+      <!-- Order ID as badge -->
+      <span class="order-id-badge">#{{ order.orderId }}</span>
+      <span class="status" [ngClass]="order.status.toLowerCase()">{{ order.status }}</span>
+    </div>
+
+    <div class="order-details">
+      <p><strong>Total:</strong> ₹{{ order.totalAmount }}</p>
+      <p><strong>Payment:</strong> {{ order.paymentMethod }}</p>
+
+      <!-- Items List -->
+      <div *ngFor="let item of order.items" class="item-card">
+        <img [src]="item.imageUrl" alt="{{ item.productName }}" />
+        <div>
+          <p><strong>{{ item.productName }}</strong></p>
+          <p>Size: {{ item.size }}, Color: {{ item.color }}</p>
+          <p>Qty: {{ item.quantity }}, Price: ₹{{ item.price }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="page === 0">Previous</button>
+    <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="page >= totalPages - 1">Next</button>
+  </div>
+</div>
+
+<style>
+.orders-container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 25px 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fdfdfd;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #111;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.no-orders {
+  text-align: center;
+  color: #666;
+  font-size: 17px;
+  margin-top: 40px;
+}
+
+.order-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+  padding: 25px 30px;
+  margin-bottom: 25px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.order-card:hover {
+  transform: translateY(-4px);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Order ID badge */
+.order-id-badge {
+  background-color: #ffeb3b; /* yellow sticker */
+  color: #111;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.status {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Status Colors */
+.status.paid {
+  background: #007bff;
+  color: #fff;
+}
+.status.pending {
+  background: #fd7e14;
+  color: #fff;
+}
+.status.completed {
+  background: #28a745;
+  color: #fff;
+}
+.status.cancelled {
+  background: #dc3545;
+  color: #fff;
+}
+
+.order-details p {
+  margin: 6px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.item-card {
+  display: flex;
+  gap: 18px;
+  margin-top: 15px;
+  padding: 12px 0;
+  border-top: 1px solid #eee;
+}
+
+.item-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.item-card div p {
+  margin: 3px 0;
+  font-size: 15px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 35px;
+  gap: 18px;
+}
+
+.pagination button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pagination button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+</style>

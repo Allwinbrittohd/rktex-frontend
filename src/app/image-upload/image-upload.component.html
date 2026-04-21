@@ -1,0 +1,61 @@
+<div class="image-upload-container">
+  <label for="image">Upload Image:</label>
+  <input type="file" (change)="onImageSelected($event)" accept="image/*" />
+  <button (click)="uploadImage()">Upload</button>
+
+  <div *ngIf="errorMsg" class="error-msg">{{ errorMsg }}</div>
+  <div *ngIf="uploadedImageUrl" class="success-msg">
+    ✅ Image uploaded! <a [href]="uploadedImageUrl" target="_blank">View Image</a>
+  </div>
+</div>
+
+<style>
+.image-upload-container {
+  max-width: 400px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fdfdfd;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+input[type="file"] {
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+button {
+  padding: 10px 15px;
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #388e3c;
+}
+
+.error-msg {
+  margin-top: 10px;
+  color: #dc3545;
+  font-weight: 600;
+}
+
+.success-msg {
+  margin-top: 10px;
+  color: #28a745;
+  font-weight: 600;
+}
+</style>

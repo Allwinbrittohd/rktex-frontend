@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.K. TEX — Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e9eef5, #f6f9fc);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .login-wrapper {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      padding: 40px 35px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .login-wrapper:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-wrapper img {
+      width: 140px;
+      margin-bottom: 20px;
+    }
+
+    .login-wrapper h2 {
+      color: #0d1b2a;
+      font-weight: 700;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: #333;
+      text-align: left;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #d0d4db;
+      background: #f9f9f9;
+    }
+
+    .form-control:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+      background: #fff;
+    }
+
+    .btn-login {
+      width: 100%;
+      background-color: #0d1b2a;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-login:hover {
+      background-color: #132d46;
+    }
+
+    .login-links {
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+
+    .login-links a {
+      color: #0d6efd;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .login-links a:hover {
+      text-decoration: underline;
+    }
+
+    .alert-msg {
+      color: #dc3545;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .login-wrapper {
+        padding: 30px 20px;
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <!-- Deployment-safe logo path -->
+    <!-- <img src="assets/images/rktex-logo.png" alt="R.K. TEX Logo" /> -->
+    <h2>Log In to R.K. TEX</h2>
+
+    <form (ngSubmit)="login()" autocomplete="off">
+      <div class="mb-3 text-start">
+        <label class="form-label">Email</label>
+        <input type="email" [(ngModel)]="email" name="email" class="form-control" placeholder="Enter your email" required />
+      </div>
+
+      <div class="mb-3 text-start">
+        <label class="form-label">Password</label>
+        <input type="password" [(ngModel)]="password" name="password" class="form-control" placeholder="Enter your password" required />
+      </div>
+
+      <button type="submit" class="btn-login">Login</button>
+      <p *ngIf="message" class="alert-msg">{{ message }}</p>
+    </form>
+
+    <div class="login-links">
+      <a [routerLink]="['/forgot-password']">Forgot Password?</a><br />
+      <a [routerLink]="['/signup']">Don't have an account? Sign up</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

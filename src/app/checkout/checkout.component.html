@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Stylish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 20px 0;
+    }
+
+    .checkout-container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 30px 35px;
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .checkout-container:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+      color: #0d1b2a;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+    }
+
+    .cart-table th, .cart-table td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 15px;
+      color: #334155;
+    }
+
+    .cart-table th {
+      background-color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .no-items {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 16px;
+      margin: 20px 0;
+    }
+
+    .address-section, .promo-section, .total-section {
+      margin: 25px 0;
+      padding: 20px;
+      border-radius: 12px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .address-section p {
+      margin: 6px 0;
+      color: #334155;
+    }
+
+    .promo-section input {
+      padding: 10px 12px;
+      width: 220px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      margin-right: 10px;
+      transition: all 0.3s;
+    }
+
+    .promo-section input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .promo-btn, .cod-btn, .razorpay-btn, .promo-toggle-btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .promo-btn {
+      background: #ff9800;
+      color: #fff;
+    }
+    .promo-btn:hover {
+      background: #e68900;
+      transform: translateY(-2px);
+    }
+
+    .cod-btn {
+      background: #4caf50;
+      color: #fff;
+    }
+    .cod-btn:hover {
+      background: #449d48;
+      transform: translateY(-2px);
+    }
+
+    .razorpay-btn {
+      background: #007bff;
+      color: #fff;
+    }
+    .razorpay-btn:hover {
+      background: #0069d9;
+      transform: translateY(-2px);
+    }
+
+    .promo-toggle-btn {
+      background: #ff9800;
+      color: #fff;
+    }
+    .promo-toggle-btn:hover {
+      background: #e68900;
+      transform: translateY(-2px);
+    }
+
+    .promo-success {
+      font-weight: 600;
+      color: #16a34a;
+      margin-top: 10px;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-weight: 600;
+      color: #16a34a;
+      text-align: center;
+    }
+
+    input[type="tel"] {
+      padding: 12px 15px;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+
+    input[type="tel"]:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.25);
+      background: #fff;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .checkout-container {
+        padding: 25px 20px;
+      }
+
+      .promo-section input {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkout-container">
+    <h2>Checkout</h2>
+
+    <!-- Delivery Address -->
+    <div class="address-section" *ngIf="deliveryAddress">
+      <h3>Delivery Address</h3>
+      <p>{{ deliveryAddress.fullName }}</p>
+      <p>{{ deliveryAddress.street }}</p>
+      <p>{{ deliveryAddress.city }}, {{ deliveryAddress.state }} - {{ deliveryAddress.postalCode }}</p>
+      <p>{{ deliveryAddress.country }}</p>
+      <p *ngIf="deliveryAddress.mobileNumber">📞 {{ deliveryAddress.mobileNumber }}</p>
+    </div>
+
+    <!-- Cart Items -->
+    <div *ngIf="cartItems.length > 0; else noItems">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of cartItems">
+            <td>{{ item.name }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.price * item.quantity }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #noItems>
+      <p class="no-items">Your cart is empty.</p>
+    </ng-template>
+
+    <!-- Mobile Number Input -->
+    <label for="mobileNumber">Mobile Number*</label>
+    <input id="mobileNumber" type="tel" maxlength="10" [(ngModel)]="deliveryAddress.mobileNumber" placeholder="10-digit mobile number" />
+
+    <!-- Promo Code Section -->
+    <div class="promo-section">
+      <button 
+        *ngIf="!promoApplied" 
+        class="promo-toggle-btn" 
+        (click)="promoVisible = !promoVisible">
+        Have a Promo Code?
+      </button>
+
+      <div *ngIf="promoVisible && !promoApplied" class="promo-input-box">
+        <input type="text" [(ngModel)]="promoCode" placeholder="Enter promo code" />
+        <button class="promo-btn" (click)="applyPromo()">Apply</button>
+      </div>
+
+      <p *ngIf="promoApplied" class="promo-success">🎉 Promo applied! Discount: ₹{{ discountAmount }}</p>
+    </div>
+
+    <!-- Total Section -->
+    <div class="total-section">
+      <p><strong>Total Amount:</strong> ₹{{ totalAmount }}</p>
+      <p *ngIf="discountAmount > 0">Discount Applied: -₹{{ discountAmount }}</p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button class="cod-btn" (click)="placeOrderCOD()">Place COD Order</button>
+      <button class="razorpay-btn" (click)="payWithRazorpay()">Pay with Razorpay</button>
+    </div>
+
+    <!-- Message -->
+    <p class="message">{{ message }}</p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RK TEX — Product Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #eef2f7, #f9fbfc);
+      color: #222;
+    }
+
+    /* Top Buttons */
+    .top-buttons {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 12px;
+      z-index: 1000;
+    }
+
+    .cart-btn, .logout-btn {
+      color: #fff;
+      font-size: 16px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .cart-btn { background: #1976d2; }
+    .cart-btn:hover { background: #115293; }
+    .logout-btn { background: #d32f2f; }
+    .logout-btn:hover { background: #9a2222; }
+
+    /* Product Container */
+    .product-details-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 100px 30px 40px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      max-width: 1200px;
+      margin: 60px auto;
+    }
+
+    /* Images */
+    .product-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .main-image img {
+      width: 380px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+    }
+
+    .thumbnails {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .thumbnails img {
+      width: 65px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 5px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .thumbnails img:hover,
+    .thumbnails img.active {
+      border: 2px solid #1976d2;
+      transform: scale(1.05);
+    }
+
+    /* Fullscreen Preview */
+    .fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .fullscreen-img {
+      max-height: 90%;
+      max-width: 90%;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(255,255,255,0.1);
+    }
+
+    .close-fullscreen {
+  top: 25px;
+  left: 30px; /* change from right: 30px */
+  right: auto; /* reset right */
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 50%;
+  font-size: 22px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+
+    /* Product Info */
+    .product-info {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-info h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0d1b2a;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 22px;
+      color: #ff6b00;
+      font-weight: 700;
+    }
+
+    .option-group {
+      margin: 15px 0;
+    }
+
+    .options button {
+      margin: 4px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      background: #f9f9f9;
+      transition: all 0.2s;
+    }
+
+    .options button.selected {
+      border: 2px solid #1976d2;
+      background: #e3f2fd;
+      font-weight: 600;
+    }
+
+    /* Quantity */
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .quantity-control button {
+      background: #eee;
+      border: none;
+      font-size: 18px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .quantity-control button:hover {
+      background: #ddd;
+    }
+
+    .quantity-control input {
+      width: 60px;
+      text-align: center;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 6px;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .add-to-cart, .buy-now {
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      padding: 12px 26px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .add-to-cart { background: linear-gradient(135deg, #ff9a3c, #ff6b00); }
+    .buy-now { background: linear-gradient(135deg, #43a047, #66bb6a); }
+
+    .add-to-cart:hover, .buy-now:hover {
+      transform: scale(1.05);
+    }
+
+    .wishlist-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 10px;
+      color: #d32f2f;
+    }
+
+    /* Reviews */
+    .submit-review {
+      margin-top: 30px;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+    }
+
+    .submit-review textarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 8px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      resize: vertical;
+    }
+
+    .submit-review-btn {
+      background: #1976d2;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .submit-review-btn:hover {
+      background: #115293;
+    }
+
+    .review {
+      border-top: 1px solid #eee;
+      padding: 10px 0;
+    }
+
+    .stars span {
+      color: #ddd;
+      font-size: 16px;
+    }
+
+    .stars span.filled {
+      color: #ff9800;
+    }
+
+    .rating-stars .star {
+      font-size: 22px;
+      color: #ddd;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .rating-stars .star.full {
+      color: #ffb400;
+    }
+
+    .rating-text {
+      font-size: 14px;
+      margin-left: 8px;
+      color: #555;
+    }
+
+    /* Loading */
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .spinner {
+      width: 55px;
+      height: 55px;
+      border: 5px solid #e0e0e0;
+      border-top: 5px solid #1976d2;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .product-details-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 80px 20px;
+      }
+
+      .main-image img {
+        width: 90%;
+        max-width: 320px;
+      }
+
+      .actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .actions button {
+        width: 100%;
+      }
+
+      .top-buttons {
+        flex-direction: column;
+        align-items: flex-end;
+        top: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Buttons -->
+  <div class="top-buttons">
+    <button class="cart-btn" (click)="router.navigate(['/cart'])">🛒 {{ cartCount || 0 }}</button>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- Product Details Section -->
+  <div *ngIf="product as p; else loadingTpl" class="product-details-container">
+
+    <!-- Product Images -->
+    <div class="product-image">
+      <div class="thumbnails" *ngIf="(p.images?.length ?? 0) > 1">
+        <img *ngFor="let img of p.images ?? []"
+             [src]="productService.getImageUrl(img || '')"
+             (click)="setMainImage(img)"
+             [class.active]="img === mainImage"
+             (error)="onImageError($event)">
+      </div>
+      <div class="main-image">
+        <img [src]="productService.getImageUrl(mainImage || p.images?.[0] || '')"
+             alt="{{ p?.name || '' }}"
+             (click)="openFullscreen(mainImage || p.images?.[0] || '')"
+             (error)="onImageError($event)">
+      </div>
+    </div>
+
+    <!-- Fullscreen Preview -->
+    <div *ngIf="fullscreenImage" class="fullscreen-overlay">
+      <img [src]="fullscreenImage || ''" class="fullscreen-img" />
+      <button class="close-fullscreen" (click)="closeFullscreen()">✖</button>
+    </div>
+
+    <!-- Product Info -->
+    <div class="product-info">
+      <h2>{{ p?.name }}</h2>
+      <p><strong>MRP:</strong> <s>₹{{ p?.mrp }}</s></p>
+      <p><strong>Discount:</strong> {{ p?.discount }}%</p>
+      <p class="price">Final Price: ₹{{ getDiscountedPrice(p) }}</p>
+      <p><strong>Stock:</strong> {{ p?.stock }}</p>
+      <p><strong>Description:</strong> {{ p?.description }}</p>
+      <p *ngIf="p?.about"><strong>About:</strong> {{ p?.about }}</p>
+
+      <!-- Color & Size -->
+      <div *ngIf="p?.colors?.length" class="option-group">
+        <p><strong>Colour:</strong></p>
+        <div class="options">
+          <button *ngFor="let color of p?.colors ?? []"
+                  [class.selected]="selectedColor === color"
+                  (click)="selectColor(color)">
+            {{ color }}
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="p?.sizes?.length" class="option-group">
+        <p><strong>Size:</strong></p>
+        <div class="options">
+          <button *ngFor="let size of p?.sizes ?? []"
+                  [class.selected]="selectedSize === size"
+                  (click)="selectSize(size)">
+            {{ size }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="quantity-control">
+        <button (click)="decrement()">−</button>
+        <input type="number" [(ngModel)]="quantity" min="1" [max]="p?.stock || 1">
+        <button (click)="increment()">+</button>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button class="add-to-cart" (click)="addToCart()">Add to Cart</button>
+        <button class="buy-now" (click)="buyNow()">Buy Now</button>
+        <button (click)="toggleWishlist(); $event.stopPropagation()" class="wishlist-btn">
+          <span *ngIf="isInWishlist(p.productId)">❤️ Remove from Wishlist</span>
+          <span *ngIf="!isInWishlist(p.productId)">🤍 Add to Wishlist</span>
+        </button>
+      </div>
+
+      <!-- Reviews -->
+      <div class="submit-review">
+        <h3>Leave a Review</h3>
+        <div *ngIf="authService.isLoggedIn(); else loginPrompt">
+          <div class="rating-stars">
+            <ng-container *ngFor="let star of [1,2,3,4,5]">
+              <span class="star" [class.full]="star <= newRating" (click)="newRating = star">★</span>
+            </ng-container>
+            <span class="rating-text">{{ newRating }} / 5</span>
+          </div>
+          <textarea [(ngModel)]="newComment" rows="3" placeholder="Write your review..."></textarea>
+          <button class="submit-review-btn" (click)="submitReview()">Submit Review</button>
+        </div>
+
+        <div *ngIf="reviews && reviews.length > 0">
+          <h3>Reviews ({{ reviews.length }})</h3>
+          <div *ngFor="let r of reviews" class="review">
+            <p><strong>{{ r.username || 'Anonymous' }}</strong>
+              <span class="stars">
+                <ng-container *ngFor="let s of [1,2,3,4,5]">
+                  <span [class.filled]="s <= r.rating">★</span>
+                </ng-container>
+              </span>
+            </p>
+            <p>{{ r.reviewText }}</p>
+          </div>
+        </div>
+
+        <div *ngIf="!reviews || reviews.length === 0">
+          <p>No reviews yet.</p>
+        </div>
+
+        <ng-template #loginPrompt>
+          <p>Please <a routerLink="/login">login</a> to submit a review.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <ng-template #loadingTpl>
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p>Loading RK TEX product details... Please wait a few seconds.</p>
+    </div>
+  </ng-template>
+</body>
+</html>

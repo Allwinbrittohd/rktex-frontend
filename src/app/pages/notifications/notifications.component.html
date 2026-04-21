@@ -1,0 +1,118 @@
+<style>
+
+/* notifications.component.css */
+.notifications-container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 25px 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fdfdfd;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #111;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.no-items {
+  text-align: center;
+  margin: 50px 0;
+  font-size: 18px;
+  color: #555;
+  padding: 25px;
+  background: #f8f9fa;      /* light card background */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);  /* soft shadow */
+}
+
+
+.notification-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+}
+
+.notification-item.unread {
+  background: #e9f5ff;
+}
+
+.notification-item:hover {
+  transform: translateY(-3px);
+}
+
+.actions button {
+  margin-left: 10px;
+  padding: 6px 12px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-read {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.btn-read:hover {
+  background-color: #0056b3;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background-color: #a71d2a;
+}
+
+
+</style>
+
+<!-- notifications.component.html -->
+<div class="notifications-container">
+  <h2>Notifications</h2>
+
+  <div *ngIf="loading" class="alert alert-info text-center">
+    Loading notifications...
+  </div>
+
+  <div *ngIf="!loading && notifications.length === 0" class="no-items">
+    <p>No notifications found.</p>
+  </div>
+
+  <ul *ngIf="!loading && notifications.length > 0" class="notification-list">
+    <li *ngFor="let notif of notifications" 
+        class="notification-item" 
+        [class.unread]="!notif.read">
+      <span>{{ notif.message }}</span>
+      <div class="actions">
+        <button *ngIf="!notif.read" class="btn-read" (click)="markAsRead(notif.notificationId)">
+          Mark as Read
+        </button>
+        <button class="btn-delete" (click)="deleteNotification(notif.notificationId)">
+          Delete
+        </button>
+      </div>
+    </li>
+  </ul>
+</div>

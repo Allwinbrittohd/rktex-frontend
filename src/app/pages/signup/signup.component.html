@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup Form</title>
+  <style>
+    body {
+      background: #e8f5e9; /* Light green background */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .signup-box {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 30px 35px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .signup-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #4caf50; /* Green header */
+      margin-bottom: 25px;
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #43a047;
+      box-shadow: 0 0 6px rgba(67, 160, 71, 0.3);
+      outline: none;
+      background: #fff;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4caf50;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #43a047; /* Darker green on hover */
+      transform: translateY(-2px);
+    }
+
+    .error-message {
+      color: red;
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    @media (max-width: 450px) {
+      .signup-box {
+        margin: 30px 15px;
+        padding: 25px 20px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-box">
+    <h2>Signup</h2>
+    <form (ngSubmit)="register()">
+      <input type="text" [(ngModel)]="user.firstName" name="firstName" placeholder="First Name" required />
+      <input type="text" [(ngModel)]="user.lastName" name="lastName" placeholder="Last Name" required />
+      <input type="email" [(ngModel)]="user.email" name="email" placeholder="Email" required />
+      <input type="password" [(ngModel)]="user.password" name="password" placeholder="Create Password" required />
+      <input type="text" [(ngModel)]="user.phoneNumber" name="phoneNumber" placeholder="Phone Number" required />
+
+      <button type="submit">Signup</button>
+
+      <p class="error-message" *ngIf="message">{{ message }}</p>
+    </form>
+  </div>
+
+</body>
+</html>

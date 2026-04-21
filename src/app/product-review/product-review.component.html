@@ -1,0 +1,117 @@
+<style>
+.review-container {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  max-width: 700px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.review-container h4 {
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+.review-item {
+  border-top: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.review-item:first-child {
+  border-top: none;
+}
+
+.review-item strong {
+  color: #2c3e50;
+}
+
+.review-item span {
+  font-size: 0.9rem;
+  color: #666;
+  margin-left: 8px;
+}
+
+.review-item p {
+  margin: 5px 0 0 0;
+  color: #444;
+  line-height: 1.5;
+}
+
+.review-form {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-form label {
+  font-weight: 500;
+  color: #333;
+}
+
+.review-form select,
+.review-form textarea {
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.review-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.review-form button {
+  width: 150px;
+  padding: 8px 16px;
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+  align-self: flex-start;
+}
+
+.review-form button:hover {
+  background-color: #388e3c;
+  transform: translateY(-1px);
+}
+</style>
+
+<div class="review-container">
+  <h4>Average Rating: {{ averageRating | number:'1.1-2' }}/5</h4>
+
+  <div *ngIf="reviews.length > 0; else noReviews">
+    <div *ngFor="let rev of reviews" class="review-item">
+      <strong>{{ rev.username || rev.userEmail || 'Anonymous' }}</strong>
+      <span>- Rating: {{ rev.rating }}/5</span>
+      <p>{{ rev.reviewText }}</p>
+    </div>
+  </div>
+
+  <ng-template #noReviews>
+    <p style="color:#666; font-style:italic; text-align:center;">No reviews yet.</p>
+  </ng-template>
+
+  <div class="review-form">
+    <label>Rating:</label>
+    <select [(ngModel)]="newRating">
+      <option *ngFor="let r of [1,2,3,4,5]" [value]="r">{{r}}</option>
+    </select>
+
+    <label>Review:</label>
+    <textarea [(ngModel)]="newReviewText" placeholder="Write your review..."></textarea>
+
+    <button (click)="submitReview()">Submit Review</button>
+  </div>
+</div>

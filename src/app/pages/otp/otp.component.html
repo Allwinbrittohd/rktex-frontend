@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Verification</title>
+  <style>
+    body {
+      background: #f4f6f8;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .otp-container {
+      max-width: 400px;
+      margin: 100px auto;
+      padding: 30px 25px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      background-color: #ffffff;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #333;
+      font-weight: 600;
+      font-size: 24px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 6px rgba(0,123,255,0.3);
+      outline: none;
+    }
+
+    button.btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    button.btn-primary {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    button.btn-primary:hover {
+      background-color: #0056b3;
+    }
+
+    button.btn-secondary {
+      background-color: #28a745;
+      color: #fff;
+    }
+
+    button.btn-secondary:hover {
+      background-color: #1e7e34;
+    }
+
+    .error-message {
+      margin-top: 10px;
+      color: #dc3545;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 450px) {
+      .otp-container {
+        margin: 50px 15px;
+        padding: 25px 20px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="otp-container">
+    <h2>Enter OTP</h2>
+    <form (ngSubmit)="validateOtp()">
+      <input type="text" [(ngModel)]="otp" name="otp" placeholder="Enter OTP" required />
+      <button type="submit" class="btn btn-primary">Verify OTP</button>
+    </form>
+
+    <button type="button" class="btn btn-secondary" (click)="resendOtp()">Resend OTP</button>
+
+    <p class="error-message" *ngIf="message">{{ message }}</p>
+  </div>
+
+</body>
+</html>
